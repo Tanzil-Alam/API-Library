@@ -1,6 +1,6 @@
 # API Search Engine
 
-I have built an API search engine that runs in Website. It uses HTML, CSS, and JavaScript across clean separate files. Its a simple project. Anyone can use this by typing in the search box or clicking the search button to find APIs, read what they do, and go get their keys. The design is clean and simple with green colors, a centered search box, and grid cards that hold the results nicely. It has fixed API cards right inside the HTML so you see options immediately, filters them live while you type, shows a loading spinner when nothing matches or when empty search runs, and uses Gemini 2.5 Flash to find other APIs when you search for something new.
+I have built an API search engine that runs in Website. It uses HTML, CSS, and JavaScript across clean separate files. Its a simple project. Anyone can use this by typing in the search box or clicking the search button to find APIs, read what they do, and go get their keys. The design is clean and simple with green colors, a centered search box, and grid cards that hold the results nicely. It has fixed API cards right inside the HTML so you see options immediately, filters them live while you type, shows a loading spinner when nothing matches or when empty search runs, and uses Gemini 3.5 Flash to find other APIs when you search for something new.
 
 ## AI Use
 
