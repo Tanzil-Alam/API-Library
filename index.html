@@ -17,7 +17,48 @@
             <h1>API-LIBRARY</h1>
 
         </div>
+        <form class="search-form" action="/search" method="GET">
+            <input type="text" name="q" placeholder="Search..." required>
+            <button type="submit">Search</button>
+        </form>
+        <div id="resultsContainer" class="results-grid">
+            <div class="api-card">
+                <h3>Gemini API</h3>
+                <p class="api-desc">Google's multimodal AI model for text generation, code, and reasoning.</p>
+                <a href="https://aistudio.google.com/app/apikey" target="_blank" class="api-btn">Go Get Key &rarr;</a>
+            </div>
 
+            <div class="api-card">
+                <h3>OpenWeather API</h3>
+                <p class="api-desc">Access current weather data, forecasts, and historical weather for any location.</p>
+                <a href="https://openweathermap.org/api" target="_blank" class="api-btn">Go Get Key &rarr;</a>
+            </div>
+
+            <div class="api-card">
+                <h3>REST Countries</h3>
+                <p class="api-desc">Get detailed information about countries, flags, currencies, and populations.</p>
+                <a href="https://restcountries.com/" target="_blank" class="api-btn">Go Get Key &rarr;</a>
+            </div>
+
+            <div class="api-card">
+                <h3>Stripe API</h3>
+                <p class="api-desc">Accept online payments, manage subscriptions, and handle payouts securely.</p>
+                <a href="https://stripe.com/docs/api" target="_blank" class="api-btn">Go Get Key &rarr;</a>
+            </div>
+
+            <div class="api-card">
+                <h3>GitHub REST API</h3>
+                <p class="api-desc">Automate workflows, fetch repositories, user profiles, and commit history.</p>
+                <a href="https://docs.github.com/en/rest" target="_blank" class="api-btn">Go Get Key &rarr;</a>
+            </div>
+
+            <div class="api-card">
+                <h3>NASA Open APIs</h3>
+                <p class="api-desc">Astronomy picture of the day, Mars rover photos, and asteroid tracking.</p>
+                <a href="https://api.nasa.gov/" target="_blank" class="api-btn">Go Get Key &rarr;</a>
+            </div>
+        </div>
     </body>
+    <script src="script.js"></script>
 
 </html>

@@ -5,8 +5,8 @@ body {
 }
 
 .top-heading-box {
-    background-color: #ffffff;
-    color: #00ff2fe0;
+    background-color: #ffffffea;
+    color: #00ff2fc9;
     padding: 20px 30px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
 }
@@ -14,4 +14,103 @@ body {
 .top-heading-box h1 {
     margin: 0;
     font-size: 24px;
+}
+
+.search-form {
+    display: flex;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    position: relative;
+    top: 100px;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px 16px;
+    font-size: 16px;
+    border: 2px solid #00ff6e;
+    border-right: none;
+    border-radius: 6px 0 0 6px;
+    color: #1def97;
+    border-color: #00ff6e;
+    box-shadow: #00ff6e;
+}
+
+.search-form input:focus {
+    border-color: #00ff95;
+}
+
+.search-form button {
+    padding: 12px 20px;
+    font-size: 16px;
+    background-color: #2e8b57;
+    color: #ffffff;
+    border: 2px solid #2e8b57;
+    border-radius: 0 6px 6px 0;
+    cursor: pointer;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    max-width: 720px;
+    margin: 110px auto 30px auto;
+    padding: 0 16px;
+}
+
+.api-card {
+    background: #ffffff;
+    border: 1px solid #d8e6df;
+    border-radius: 5px;
+    padding: 14px;
+}
+
+.api-card h3 {
+    font-size: 15px;
+    color: #1b4332;
+    margin-bottom: 6px;
+}
+
+.api-desc {
+    font-size: 13px;
+    color: #4a6356;
+    margin-bottom: 12px;
+}
+
+.api-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #2e8b57;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.loading-box {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 24px;
+    background: #ffffff;
+    border: 1px solid #d8e6df;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.spinner {
+    width: 24px;
+    height: 24px;
+    border: 3px solid #d8e6df;
+    border-top: 3px solid #2e8b57;
+    border-radius: 50%;
+    margin: 0 auto 8px auto;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
 }
