@@ -1,4 +1,4 @@
-const API_KEY = "AIzaSyBBSw-8w3jwjY1yhIFSDU_YbDVXJCpwgV4";
+const API_KEY = window.API_CONFIG && window.API_CONFIG.apiKey;
 const searchForm = document.querySelector(".search-form");
 
 const searchInput = document.querySelector(".search-form input");
@@ -39,6 +39,11 @@ async function runSearch() {
     }
 
     if (loadingBox.style.display === "block") {
+        if (!API_KEY) {
+            loadingBox.textContent = "API key is not configured.";
+            return;
+        }
+
         isSearching = true;
         searchCount++;
 
