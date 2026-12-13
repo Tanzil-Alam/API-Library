@@ -1,85 +1,42 @@
-module.exports = async function handler(req, res) {
+module.exports = async function (req, res) {
     if (req.method !== "POST") {
-        res.setHeader("Allow", "POST");
-        return res.status(405).json({ error: "Method not allowed." });
+        return res.status(405).json({ error: "Use POST." });
     }
 
     const query = typeof req.body?.query === "string" ? req.body.query.trim() : "";
-    if (!query || query.length > 200) {
-        return res.status(400).json({ error: "Enter a search query of 1 to 200 characters." });
-    }
-
     const apiKey = process.env.GEMINI_API_KEY;
-    if (!apiKey) {
-        return res.status(503).json({ error: "Search is not configured on the server." });
-    }
 
-    let response;
+    if (!query) return res.status(400).json({ error: "Enter a search." });
+    if (!apiKey) return res.status(500).json({ error: "Set GEMINI_API_KEY in Vercel." });
+
     try {
-        response = await fetch(
+        const response = await fetch(
             `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`,
             {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    contents: [{
-                        parts: [{
-                            text: `Find 3 best developer APIs for: "${query}". Return JSON array with keys: name, description, link.`
-                        }]
-                    }],
+                    contents: [{ parts: [{ text: `Find 3 developer APIs for "${query}". Return JSON with name, description, and link.` }] }],
                     generationConfig: { responseMimeType: "application/json" }
                 })
             }
         );
-    } catch {
-        return res.status(502).json({ error: "Could not reach the search provider. Please try again." });
+        const data = await response.json();
+
+        if (!response.ok) {
+            return res.status(response.status).json({ error: data.error?.message || "Gemini request failed." });
+        }
+
+        const results = JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "null");
+        if (!Array.isArray(results)) throw new Error("Gemini returned invalid results.");
+
+        return res.json({
+            results: results
+                .filter(api => api && typeof api.name === "string" && typeof api.description === "string" && typeof api.link === "string" && /^https?:\/\//i.test(api.link))
+                .slice(0, 3)
+        });
+    } catch (error) {
+        console.error(error);
+        return res.status(502).json({ error: "Search failed. Check the Vercel function logs." });
     }
-
-    if (!response.ok) {
-        return res.status(502).json({ error: "The search provider could not complete the request." });
-    }
-
-    let data;
-    try {
-        data = await response.json();
-    } catch {
-        return res.status(502).json({ error: "The search provider returned an invalid response." });
-    }
-
-    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    let results;
-    try {
-        results = JSON.parse(text);
-    } catch {
-        return res.status(502).json({ error: "The search provider returned invalid results." });
-    }
-
-    if (!Array.isArray(results)) {
-        return res.status(502).json({ error: "The search provider returned invalid results." });
-    }
-
-    const safeResults = results
-        .filter(item => item && typeof item.name === "string" && typeof item.description === "string" && typeof item.link === "string")
-        .map(item => {
-            let link;
-            try {
-                link = new URL(item.link);
-            } catch {
-                return null;
-            }
-
-            if (link.protocol !== "https:" && link.protocol !== "http:") {
-                return null;
-            }
-
-            return {
-                name: item.name,
-                description: item.description,
-                link: link.href
-            };
-        })
-        .filter(Boolean)
-        .slice(0, 3);
-
-    return res.status(200).json({ results: safeResults });
 };
